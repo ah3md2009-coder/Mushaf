@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09251d">
+<title>المُصْحَف | قناة إيمانية</title>
+<style>
+:root{--bg:#071b15;--panel:#0d2a21;--gold:#d8b76a;--gold2:#f0d99b;--text:#f7f3e9;--muted:#b9c8be;--line:#28513f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#174432 0,transparent 34%),linear-gradient(160deg,#061711,#0b241b 60%,#071b15);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#071b15ef;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{max-width:850px;margin:auto;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:23px;background:#153528}.brand h1{font-size:19px;margin:0;color:var(--gold2)}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+button,.btn{border:1px solid var(--gold);border-radius:12px;padding:10px 14px;background:linear-gradient(135deg,#d8b76a,#a88743);color:#17251b;font-weight:bold;cursor:pointer;font-size:13px;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:#143629;color:var(--text);border-color:var(--line)}button.danger{background:#492522;color:#ffe5df;border-color:#8b5149}
+main{max-width:850px;margin:0 auto;padding:22px 14px 60px}.hero{padding:24px 20px;border:1px solid #896f3d;border-radius:22px;background:linear-gradient(135deg,#12392b,#0b251c);box-shadow:0 16px 50px #0003;position:relative;overflow:hidden}.hero:after{content:"۞";position:absolute;left:14px;bottom:-35px;font-size:130px;color:#d8b76a12}.hero h2{color:var(--gold2);margin:0 0 9px;font-size:24px}.hero p{color:var(--muted);line-height:1.8;margin:0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.section-title h2{font-size:18px;margin:0;color:var(--gold2)}.count{font-size:12px;color:var(--muted)}
+.post{background:linear-gradient(145deg,#103326,#0b241b);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 8px 25px #0002}.post-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.post h3{font-size:17px;color:var(--gold2);margin:0 0 9px;line-height:1.6}.post time{font-size:11px;color:var(--muted);white-space:nowrap}.post-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.95;color:#f0f2eb;font-size:14px}.post img{width:100%;max-height:430px;object-fit:contain;border-radius:13px;margin-top:13px;background:#061711}.post video{width:100%;max-height:430px;border-radius:13px;margin-top:13px;background:#000}.post-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.post-actions button{padding:8px 12px;font-size:12px}.tag{font-size:10px;color:var(--gold);border:1px solid #816b3e;border-radius:20px;padding:4px 8px;margin-right:5px}
+.empty,.notice{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);line-height:1.8}
+.admin-panel{display:none;margin-top:22px;background:#0b241b;border:1px solid var(--gold);border-radius:18px;padding:16px}.admin-panel h2{color:var(--gold2);font-size:18px;margin:0 0 14px}.field{margin:10px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field textarea{width:100%;background:#061a13;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:inherit;outline:none}.field textarea{min-height:110px;resize:vertical}.checks{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0}.checks label{display:flex;gap:6px;align-items:center}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.login-box{display:none;margin-top:14px;padding:14px;background:#0b241b;border:1px solid var(--line);border-radius:15px}.login-box p{font-size:12px;color:var(--muted);line-height:1.7}.status{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}
+footer{text-align:center;color:#93aa9b;font-size:11px;padding:25px 12px;border-top:1px solid var(--line)}
+.live-toast{position:fixed;z-index:20;bottom:18px;right:14px;left:14px;max-width:520px;margin:auto;background:#153b2c;border:1px solid var(--gold);border-radius:15px;padding:13px 15px;box-shadow:0 12px 35px #0008;display:none;cursor:pointer}
+.live-toast strong{display:block;color:var(--gold2);font-size:14px;margin-bottom:4px}.live-toast span{font-size:12px;color:var(--text);line-height:1.6}
+
+ .live-clock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.live-clock>div{background:#061a13a8;border:1px solid #876f414d;border-radius:13px;padding:10px;text-align:center}
+.clock-label{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.live-clock strong{display:block;color:var(--gold2);font-size:13px;direction:rtl}
+.post-stats{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:13px;padding-top:10px;border-top:1px solid #28513f}
+.post-actions .react-btn{background:#143629;color:var(--text);border-color:var(--line)}
+.post-actions .react-btn.liked{background:#512333;color:#ffd8e3;border-color:#a34b6c}
+.comments-box{margin-top:12px;padding:12px;background:#071e16;border:1px solid var(--line);border-radius:13px}
+.comments-box[hidden]{display:none}
+.comment-list{display:grid;gap:8px;margin:10px 0}
+.comment-item{background:#103326;border-radius:10px;padding:9px 10px;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.comment-item time{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.comment-form{display:flex;gap:7px}
+.comment-form input{flex:1;min-width:0;background:#061a13;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text);font:inherit}
+@media(max-width:430px){.live-clock{grid-template-columns:1fr 1fr}.live-clock>div:last-child{grid-column:1/-1}}
+@media(min-width:650px){main{padding-top:30px}.hero{padding:30px}.hero h2{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><div class="logo">۞</div><div><h1>المُصْحَف</h1><small>مساحة للذكر والقرآن والطمأنينة</small></div></div>
+  <button class="secondary" id="adminToggle">لوحة المدير</button>
+</div></header>
+<main>
+  <section class="hero">
+    <h2>﴿ وَاذْكُر رَّبَّكَ كَثِيرًا ﴾</h2>
+    <p>منشورات إيمانية، آيات وتذكير بالخير. نسأل الله أن يجعل هذا العمل نافعًا ومباركًا.</p>
+    <div class="live-clock">
+      <div><span class="clock-label">الوقت الآن</span><strong id="liveTime">--:--:--</strong></div>
+      <div><span class="clock-label">التاريخ الميلادي</span><strong id="gregDate">--</strong></div>
+      <div><span class="clock-label">التاريخ الهجري</span><strong id="hijriDate">--</strong></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn" href="https://whatsapp.com/channel/0029VbDOaHmH5JLswm8ko33j" target="_blank" rel="noopener">تابع قناة واتساب</a>
+      <button class="secondary" id="shareSite">مشاركة الموقع</button>
+      <button class="secondary" id="enableNotifications">تفعيل التنبيهات</button>
+    </div>
+  </section>
+
+  <section id="loginBox" class="login-box">
+    <h2 style="color:var(--gold2);font-size:17px;margin:0 0 8px">دخول المدير</h2>
+    <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="البريد الإلكتروني"></div>
+    <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div>
+    <button id="loginBtn">تسجيل الدخول</button><div id="loginStatus" class="status"></div>
+    <p>الدخول متاح لحساب المدير المحدد في إعدادات Firebase فقط. لا تشارك كلمة المرور مع أي شخص.</p>
+  </section>
+
+  <section id="adminPanel" class="admin-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <h2>لوحة التحكم · إدارة المنشورات</h2><button class="secondary" id="logoutBtn">تسجيل الخروج</button>
+    </div>
+    <form id="postForm">
+      <input type="hidden" id="editId">
+      <div class="field"><label for="postTitle">عنوان المنشور</label><input id="postTitle" maxlength="140" required placeholder="مثال: تذكير اليوم"></div>
+      <div class="field"><label for="postContent">نص المنشور</label><textarea id="postContent" required placeholder="اكتب محتوى المنشور هنا..."></textarea></div>
+      <div class="field"><label for="imageUrl">رابط صورة (اختياري)</label><input id="imageUrl" type="url" placeholder="https://..."></div>
+      <div class="field"><label for="videoUrl">رابط فيديو مباشر (اختياري)</label><input id="videoUrl" type="url" placeholder="https://..."></div>
+      <div class="checks"><label><input type="checkbox" id="published" checked> منشور ظاهر للزوار</label><label><input type="checkbox" id="pinned"> تثبيت المنشور</label></div>
+      <div class="admin-actions"><button type="submit" id="saveBtn">نشر المنشور</button><button type="button" class="secondary" id="cancelEdit">إلغاء التعديل</button></div>
+      <div id="adminStatus" class="status"></div>
+    </form>
+    <p style="color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:0">إضافة الصور والفيديو هنا تكون عن طريق رابط مباشر فقط؛ رابط الفيديو يجب أن يفتح ملف فيديو مثل MP4 وليس صفحة مشاهدة. رفع الملفات من الجهاز غير مفعّل في هذه النسخة لأن Firebase Storage يحتاج إعداد فوترة. التفاعلات والتعليقات تحتاج تفعيل تسجيل الدخول المجهول (Anonymous) في Firebase Authentication.</p>
+  </section>
+
+  <div class="section-title"><h2>📜 أحدث المنشورات</h2><span class="count" id="postCount">جارٍ التحميل...</span></div>
+  <section id="feed"><div class="empty">جارٍ تحميل المنشورات...</div></section>
+</main>
+<div id="liveToast" class="live-toast" role="status" aria-live="polite"><strong id="toastTitle">منشور جديد</strong><span id="toastText"></span></div>
+<footer>المُصْحَف · اللهم اجعلنا من أهل القرآن وخاصته</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, getDoc, setDoc, getDocs, getCountFromServer, query, where, orderBy, limit, serverTimestamp, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyB8yIhxYHryJD57ZUxUvWx4Db2mXhmJrOQ",
+  authDomain: "almushaf-63ff5.firebaseapp.com",
+  projectId: "almushaf-63ff5",
+  storageBucket: "almushaf-63ff5.firebasestorage.app",
+  messagingSenderId: "53685279914",
+  appId: "1:53685279914:web:facc50f46ec68a8bc404d3",
+  measurementId: "G-VZW6TMK2ZT"
+};
+const ADMIN_UID="8hF72on4iTZ1V0gxd9Tl67aeJQQ2";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);let isAdmin=false;
+function safeUrl(v){if(!v)return "";try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
+function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
+function dateText(v){if(!v)return "حديثًا";const d=v.toDate?v.toDate():new Date(v);return Number.isNaN(d.getTime())?"حديثًا":new Intl.DateTimeFormat("ar-EG",{dateStyle:"medium",timeStyle:"short"}).format(d)}
+function updateClock(){
+ const now=new Date();
+ $("liveTime").textContent=new Intl.DateTimeFormat("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now);
+ $("gregDate").textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"short",day:"numeric",month:"long",year:"numeric"}).format(now);
+ try{$("hijriDate").textContent=new Intl.DateTimeFormat("ar-SA-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now)}catch{$("hijriDate").textContent="—"}
+}
+updateClock();setInterval(updateClock,1000);
+const savedKey=id=>"almushaf_saved_"+id;
+async function countOf(path){try{return (await getCountFromServer(collection(db,...path))).data().count}catch{return 0}}
+async function refreshPostStats(card,id){
+ const [views,likes]=await Promise.all([countOf(["posts",id,"views"]),countOf(["posts",id,"likes"])]);
+ const v=card.querySelector(".views-count"),l=card.querySelector(".likes-count");
+ if(v)v.textContent=views+" مشاهدة";if(l)l.textContent=likes+" إعجاب";
+}
+function render(posts){
+ const feed=$("feed");feed.replaceChildren();$("postCount").textContent=posts.length+" منشور";
+ posts.sort((a,b)=>{
+  if(!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+  const ta=a.createdAt?.toMillis?.() || (a.createdAt ? new Date(a.createdAt).getTime() : 0);
+  const tb=b.createdAt?.toMillis?.() || (b.createdAt ? new Date(b.createdAt).getTime() : 0);
+  return tb-ta;
+});
+ if(!posts.length){feed.append(el("div","empty","لا توجد منشورات منشورة حتى الآن. تابعنا قريبًا بإذن الله."));return}
+ for(const p of posts){
+  const card=el("article","post"),head=el("div","post-head"),title=el("h3","",p.title||"منشور من المُصْحَف");
+  card.dataset.postId=p.id;card.id="post-"+p.id;
+  if(p.pinned)title.append(el("span","tag","مثبّت"));
+  head.append(title,el("time","",dateText(p.createdAt)));card.append(head,el("div","post-content",p.content||""));
+  const iu=safeUrl(p.imageUrl);if(iu){const im=el("img");im.src=iu;im.alt=p.title||"صورة المنشور";im.loading="lazy";card.append(im)}
+  const vu=safeUrl(p.videoUrl);if(vu){const vd=el("video");vd.src=vu;vd.controls=true;vd.preload="metadata";card.append(vd)}
+  const actions=el("div","post-actions");
+  const like=el("button","react-btn","♡ إعجاب"),save=el("button","react-btn","🔖 حفظ"),commentToggle=el("button","react-btn","💬 التعليقات"),share=el("button","secondary","↗ مشاركة");
+  const uid=auth.currentUser?.uid||"";
+  if(localStorage.getItem(savedKey(p.id))==="1"){save.classList.add("liked");save.textContent="🔖 محفوظ"}
+  if(uid)getDoc(doc(db,"posts",p.id,"likes",uid)).then(x=>{if(x.exists()){like.classList.add("liked");like.textContent="♥ أعجبني"}}).catch(()=>{});
+  like.onclick=async()=>{
+   if(!auth.currentUser){alert("جارٍ تجهيز حساب الزائر، حاول مرة أخرى.");return}
+   like.disabled=true;
+   try{const ref=doc(db,"posts",p.id,"likes",auth.currentUser.uid),snap=await getDoc(ref);
+    if(snap.exists()){await deleteDoc(ref);like.classList.remove("liked");like.textContent="♡ إعجاب"}
+    else{await setDoc(ref,{uid:auth.currentUser.uid,createdAt:serverTimestamp()});like.classList.add("liked");like.textContent="♥ أعجبني"}
+    await refreshPostStats(card,p.id);
+   }catch(e){alert("تعذر تسجيل الإعجاب. تأكد من نشر قواعد Firestore الجديدة.")}
+   finally{like.disabled=false}
+  };
+  save.onclick=()=>{const on=localStorage.getItem(savedKey(p.id))==="1";if(on){localStorage.removeItem(savedKey(p.id));save.classList.remove("liked");save.textContent="🔖 حفظ"}else{localStorage.setItem(savedKey(p.id),"1");save.classList.add("liked");save.textContent="🔖 محفوظ"}};
+  const commentsBox=el("div","comments-box");commentsBox.hidden=true;
+  const commentsList=el("div","comment-list"),form=el("form","comment-form"),input=el("input");
+  input.maxLength=500;input.placeholder="اكتب تعليقًا طيبًا...";input.required=true;
+  const send=el("button","","إرسال");send.type="submit";form.append(input,send);commentsBox.append(commentsList,form);
+  let commentsLoaded=false;
+  commentToggle.onclick=async()=>{
+   commentsBox.hidden=!commentsBox.hidden;if(commentsBox.hidden||commentsLoaded)return;commentsLoaded=true;
+   commentsList.replaceChildren(el("div","","جارٍ تحميل التعليقات..."));
+   try{const q=query(collection(db,"posts",p.id,"comments"),orderBy("createdAt","desc"),limit(40)),snap=await getDocs(q);commentsList.replaceChildren();
+    if(snap.empty)commentsList.append(el("div","","كن أول من يكتب تعليقًا."));
+    snap.forEach(d=>{const c=d.data(),item=el("div","comment-item",c.text||"");item.append(el("time","",dateText(c.createdAt)));commentsList.append(item)});
+   }catch(e){commentsList.replaceChildren(el("div","","تعذر تحميل التعليقات. راجع قواعد Firestore."))}
+  };
+  form.onsubmit=async e=>{
+   e.preventDefault();const text=input.value.trim();if(!text||!auth.currentUser)return;send.disabled=true;
+   try{await addDoc(collection(db,"posts",p.id,"comments"),{text,uid:auth.currentUser.uid,createdAt:serverTimestamp()});input.value="";commentsLoaded=false;commentsBox.hidden=false;commentToggle.click();commentToggle.click()}
+   catch(e){alert("تعذر إرسال التعليق. تأكد من نشر قواعد Firestore الجديدة.")}
+   finally{send.disabled=false}
+  };
+  share.onclick=async()=>{try{const url=location.href.split("#")[0]+"#post-"+p.id;if(navigator.share)await navigator.share({title:p.title||"المُصْحَف",text:p.content||"",url});else{await navigator.clipboard.writeText((p.title||"المُصْحَف")+"\\n"+(p.content||"")+"\\n"+url);share.textContent="تم النسخ"}}catch(e){}};
+  const stats=el("div","post-stats"),views=el("span","views-count","… مشاهدة"),likes=el("span","likes-count","… إعجاب");stats.append(views,likes);
+  actions.append(like,commentToggle,save,share);card.append(stats,actions,commentsBox);
+  refreshPostStats(card,p.id);
+  if(uid){const ref=doc(db,"posts",p.id,"views",uid);getDoc(ref).then(x=>{if(!x.exists())return setDoc(ref,{uid,createdAt:serverTimestamp()})}).then(()=>refreshPostStats(card,p.id)).catch(()=>{});}
+  if(isAdmin){
+   const edit=el("button","secondary","تعديل");edit.onclick=()=>fill(p);
+   const del=el("button","danger","حذف");del.onclick=async()=>{if(!confirm("هل تريد حذف المنشور نهائيًا؟"))return;try{await deleteDoc(doc(db,"posts",p.id));await load();$("adminStatus").textContent="تم الحذف."}catch(e){$("adminStatus").textContent="تعذر الحذف: "+e.message}};
+   actions.append(edit,del);if(p.status!=="published")actions.append(el("span","tag","مسودة"));
+  }
+  card.append(actions);feed.append(card);
+ }
+}
+let firstLiveSnapshot=true;
+let knownPublishedIds=new Set();
+let liveUnsubscribe=null;
+let toastTimer=null;
+
+function showLiveToast(post){
+ $("toastTitle").textContent=post.title||"منشور جديد من المُصْحَف";
+ $("toastText").textContent=(post.content||"").slice(0,140)+" — اضغط لعرض المنشور";
+ const toast=$("liveToast");
+ toast.style.display="block";
+ toast.onclick=()=>{
+  const card=document.querySelector(`[data-post-id="${CSS.escape(post.id)}"]`);
+  if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
+  toast.style.display="none";
+ };
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.style.display="none",9000);
+}
+
+function notifyNewPost(post){
+ showLiveToast(post);
+ if(!isAdmin && "Notification" in window && Notification.permission==="granted"){
+  try{
+   const n=new Notification(post.title||"منشور جديد من المُصْحَف",{
+    body:(post.content||"").slice(0,120),
+    tag:"almushaf-"+post.id
+   });
+   n.onclick=()=>{
+    window.focus();
+    const card=document.querySelector(`[data-post-id="${CSS.escape(post.id)}"]`);
+    if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
+    n.close();
+   };
+  }catch(e){}
+ }
+}
+
+function startLiveUpdates(){
+ if(liveUnsubscribe)liveUnsubscribe();
+ const q=query(collection(db,"posts"),where("status","==","published"));
+ liveUnsubscribe=onSnapshot(q,snapshot=>{
+  const posts=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  if(firstLiveSnapshot){
+   knownPublishedIds=new Set(posts.map(p=>p.id));
+   firstLiveSnapshot=false;
+  }else{
+   for(const post of posts){
+    if(!knownPublishedIds.has(post.id))notifyNewPost(post);
+   }
+   knownPublishedIds=new Set(posts.map(p=>p.id));
+  }
+  render(posts);
+ },error=>{
+  $("feed").replaceChildren(el("div","notice","تعذر تحديث المنشورات مباشرة: "+error.message));
+ });
+}
+
+async function load(){
+ $("feed").replaceChildren(el("div","empty","جارٍ تحميل المنشورات..."));
+ try{
+  const base=collection(db,"posts");
+  // Public query is explicitly limited to published records to match Firestore rules.
+  const q=isAdmin ? query(base) : query(base,where("status","==","published"));
+  const snap=await getDocs(q);
+  render(snap.docs.map(d=>({id:d.id,...d.data()})));
+ }catch(e){$("feed").replaceChildren(el("div","notice","تعذر تحميل المنشورات. راجع اتصال Firebase وقواعد Firestore. التفاصيل: "+e.message));$("postCount").textContent="خطأ في التحميل"}
+}
+function fill(p){$("editId").value=p.id;$("postTitle").value=p.title||"";$("postContent").value=p.content||"";$("imageUrl").value=p.imageUrl||"";$("videoUrl").value=p.videoUrl||"";$("published").checked=p.status==="published";$("pinned").checked=!!p.pinned;$("saveBtn").textContent="حفظ التعديلات";$("adminPanel").scrollIntoView({behavior:"smooth"})}
+function reset(){ $("postForm").reset();$("editId").value="";$("published").checked=true;$("pinned").checked=false;$("saveBtn").textContent="نشر المنشور" }
+$("adminToggle").onclick=()=>{if(isAdmin)$("adminPanel").style.display=$("adminPanel").style.display==="block"?"none":"block";else $("loginBox").style.display=$("loginBox").style.display==="block"?"none":"block"};
+$("loginBtn").onclick=async()=>{
+ $("loginBtn").disabled=true;
+ $("loginStatus").textContent="جارٍ تسجيل الدخول...";
+ try{
+  const credential=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+  if(credential.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   $("loginStatus").textContent="تم تسجيل الدخول لكن هذا الحساب ليس حساب المدير المعتمد. راجع UID المدير في Firebase.";
+   return;
+  }
+  isAdmin=true;
+  $("loginStatus").textContent="تم تسجيل الدخول بنجاح.";
+  $("loginBox").style.display="none";
+  $("adminPanel").style.display="block";
+  await load();
+ }catch(e){
+  const messages={
+   "auth/invalid-credential":"البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+   "auth/user-not-found":"لا يوجد حساب بهذا البريد الإلكتروني.",
+   "auth/wrong-password":"كلمة المرور غير صحيحة.",
+   "auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.",
+   "auth/too-many-requests":"محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.",
+   "auth/network-request-failed":"تعذر الاتصال. تحقق من الإنترنت."
+  };
+  $("loginStatus").textContent=(messages[e.code]||("فشل تسجيل الدخول: "+e.code+" — "+e.message));
+ }finally{
+  $("loginBtn").disabled=false;
+ }
+};
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ if(user&&user.uid===ADMIN_UID){
+  isAdmin=true;
+  $("loginBox").style.display="none";
+  $("adminPanel").style.display="block";
+ }else{
+  if(user&&user.uid!==ADMIN_UID){
+   $("loginStatus").textContent="الحساب الذي دخلت به ليس حساب المدير المعتمد.";
+   await signOut(auth);
+  }
+  isAdmin=false;
+  $("adminPanel").style.display="none";
+ }
+ startLiveUpdates();
+});
+if(!auth.currentUser){signInAnonymously(auth).catch(e=>{$("feed").prepend(el("div","notice","تعذر تهيئة حساب الزائر. فعّل تسجيل الدخول المجهول (Anonymous) في Firebase Authentication."));});}
+$("postForm").onsubmit=async e=>{
+ e.preventDefault();if(!isAdmin)return;
+ const title=$("postTitle").value.trim(),content=$("postContent").value.trim(),rawI=$("imageUrl").value.trim(),rawV=$("videoUrl").value.trim(),imageUrl=safeUrl(rawI),videoUrl=safeUrl(rawV);
+ if(!title||!content){$("adminStatus").textContent="اكتب العنوان والمحتوى.";return}
+ if((rawI&&!imageUrl)||(rawV&&!videoUrl)){$("adminStatus").textContent="تأكد من صحة روابط الصورة والفيديو (http أو https).";return}
+ const data={title,content,imageUrl,videoUrl,status:$("published").checked?"published":"draft",pinned:$("pinned").checked};
+ $("saveBtn").disabled=true;$("adminStatus").textContent="جارٍ الحفظ...";
+ try{const id=$("editId").value;if(id)await updateDoc(doc(db,"posts",id),data);else await addDoc(collection(db,"posts"),{...data,createdAt:serverTimestamp()});reset();$("adminStatus").textContent="تم الحفظ بنجاح.";await load()}
+ catch(err){$("adminStatus").textContent="فشل الحفظ: "+err.message}
+ finally{$("saveBtn").disabled=false}
+};
+$("cancelEdit").onclick=reset;
+$("shareSite").onclick=async()=>{try{if(navigator.share)await navigator.share({title:"المُصْحَف",text:"تابع المنشورات الإيمانية على موقع المُصْحَف",url:location.href});else{await navigator.clipboard.writeText(location.href);$("shareSite").textContent="تم نسخ الرابط"}}catch(e){}};
+startLiveUpdates();
+$("enableNotifications").onclick=async()=>{
+ if(!("Notification" in window)){
+  $("enableNotifications").textContent="المتصفح لا يدعم التنبيهات";
+  return;
+ }
+ try{
+  const permission=await Notification.requestPermission();
+  $("enableNotifications").textContent=permission==="granted"?"التنبيهات مفعّلة": "لم يتم السماح بالتنبيهات";
+ }catch(e){
+  $("enableNotifications").textContent="تعذر تفعيل التنبيهات";
+ }
+};
+if("Notification" in window && Notification.permission==="granted"){
+ $("enableNotifications").textContent="التنبيهات مفعّلة";
+}
+</script>
+</body></html>
